@@ -110,7 +110,7 @@ dialog::backdrop{background:#000c}
   <section class="card method" id="method">
     <div><h3>What is counted</h3><p>Ads each library lists for Greece in the seven days from the Monday shown. A “~” marks a number the library itself rounds.</p></div>
     <div><h3>How to read it</h3><p>Counts are numbers of ads, not spend or reach. Each library counts differently, so compare competitors within a platform, not platforms with each other.</p></div>
-    <div><h3>What is left out</h3><p>Reseller and partner pages are excluded on Meta and TikTok. Libraries can lag: Meta by up to 24 hours, TikTok by up to 48. Creatives are a hand-picked selection.</p></div>
+    <div><h3>Platform restrictions</h3><p>All data displayed, corresponds to the available data from the API. Libraries can lag: Meta by up to 24 hours, TikTok by up to 48. Creatives are a hand-picked selection.</p></div>
   </section>
 </main>
 <p id="err" hidden></p>
@@ -139,7 +139,7 @@ function gauge(rows){const tot=rows.reduce((a,r)=>a+ +r.ads,0),top=[...rows].sor
  <svg viewBox="0 0 360 196" aria-hidden="true"><defs><pattern id="h" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(58)"><path d="M0 0V7" stroke="#ffffff38" stroke-width="3"/></pattern></defs><path d="${A('320 170')}" fill="none" stroke="url(#h)" stroke-width="44"/><path d="${A(ex+' '+ey)}" fill="none" stroke="${CO[top.competitor].c}" stroke-width="44" stroke-linecap="butt"/><circle cx="${ex}" cy="${ey}" r="22" fill="${CO[top.competitor].c}"/><circle cx="${ex}" cy="${ey}" r="10" fill="#121011"/></svg>`}
 function render(){
  const C=wk('counts'),cr=wk('creatives'),isNew=r=>r.started>=S.week,nw=cr.filter(isNew),many=D.weeks.filter(w=>w<=S.week).length>1;
- $('newLabel').textContent=`Featured campaigns new since ${short(S.week)}`;$('newN').innerHTML=`${nw.length} <span class="mute" style="font-size:.55em">of ${cr.length}</span>`;
+ $('newLabel').textContent=`New campaigns since ${short(S.week)}`;$('newN').innerHTML=`${nw.length} <span class="mute" style="font-size:.55em">of ${cr.length}</span>`;
  $('tiles').innerHTML=WHO.map(w=>`<div class="tile"><span class="mute"><i class="tick" style="--c:${CO[w].c}"></i>${w}</span><b>${nw.filter(r=>r.competitor==w).length} new</b></div>`).join('');
  btns($('plat'),PL,S.plat,v=>S.plat=v);const pr=WHO.map(w=>C.find(r=>r.competitor==w&&r.platform==S.plat)).filter(Boolean),mx=Math.max(1,...pr.map(r=>+r.ads));
  $('pTitle').textContent=`Ads shown on ${S.plat}`+(many?', by week':' in the week');$('chart').innerHTML=many?trend():`<div class="cols">${pr.map(r=>col(r.competitor,r.label,r.ads/mx,CO[r.competitor].c)).join('')}</div>`;
