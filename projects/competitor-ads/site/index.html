@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Competitor ads tracker</title>
-<meta name="claude:search" content="Weekly dashboard of competitor ads in the Greek energy market for ΔΕΗ, Enerwave and ΗΡΩΝ on Meta, Google Ads and TikTok, with ad images. Pick a week and platform, compare ad counts and formats, filter the creative gallery and open each ad in its library. Black and pink Kinesso styling with a Protergia logo placeholder.">
+<meta name="Al Intelligence test" content="Weekly dashboard of competitor ads in the Greek energy market for ΔΕΗ, Enerwave and ΗΡΩΝ on Meta, Google Ads and TikTok, with ad images.">
 <style>
 @font-face{font-family:Manrope;src:url(fonts/manrope-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap}
 @font-face{font-family:Manrope;src:url(fonts/manrope-greek-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0370-03FF}
@@ -117,7 +117,7 @@ dialog::backdrop{background:#000c}
 <dialog id="dlg" aria-labelledby="dT"></dialog>
 <script>
 // Logos: put the file in img/brand/ and set its path here, e.g. 'img/brand/protergia.svg'
-const BRAND={agency:'KINESSO',agencyLogo:'https://kinesso.co.uk/wp-content/themes/stickyeyes/assets/images/Kinesso_Logo_White.svg',client:'Protergia',clientLogo:'https://www.protergia.gr/assets/images/icons/protergia_logo.png'};
+const BRAND={agency:'KINESSO',agencyLogo:'/img/agencyLogo.svg',client:'Protergia',clientLogo:'/img/clientLogo.png'};
 const FILES=['counts','formats','creatives','insights'],PL=['Meta','Google','TikTok'];
 const CO={'ΔΕΗ':{c:'#fff',l:'Δ'},'Enerwave':{c:'#ff9fce',l:'E'},'ΗΡΩΝ':{c:'#b8a5ff',l:'Η'}},WHO=Object.keys(CO);
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
