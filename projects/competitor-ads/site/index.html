@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Competitor ads tracker</title>
+<meta name="claude:search" content="Weekly dashboard of competitor ads in the Greek energy market for ΔΕΗ, Enerwave and ΗΡΩΝ on Meta, Google Ads and TikTok, with ad images. Pick a week and platform, compare ad counts and formats, filter the creative gallery and open each ad in its library. Black and pink Kinesso styling with a Protergia logo placeholder.">
+<style>
+@font-face{font-family:Manrope;src:url(fonts/manrope-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:Manrope;src:url(fonts/manrope-greek-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0370-03FF}
+:root{/* Kinesso black and pink: replace --pink with the official brand value */
+--bg:#050505;--card:#120e10;--tile:#1f191c;--grey:#33262d;--line:#ffffff24;--fg:#fff;--mute:#a8a5a6;--pink:#d9006c;--soft:#ff8ec6;
+--hatch:repeating-linear-gradient(-32deg,#ffffff1c 0 2px,transparent 2px 7px);color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 15px/1.5 Manrope,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1320px;margin:auto;padding:28px;display:grid;gap:16px}
+h1,h2,h3,p{margin:0;font-weight:400}
+h1{font-size:22px;line-height:1.3}h2{font-size:16px;color:#d2cfd0}
+a{color:inherit}
+button,select{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--soft);outline-offset:3px}
+.mute{color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:36px;padding:28px;min-width:0}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.between{justify-content:space-between}
+.pills{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:5px;max-width:100%}
+.pills button{border:0;background:none;border-radius:99px;padding:9px 18px;min-height:42px;white-space:nowrap}
+.pills button[aria-pressed=true]{background:#fff;color:#111}
+.brand{border:1px solid var(--line);background:var(--card);border-radius:26px 8px 8px 26px;padding:13px 20px;font-size:17px;display:flex;gap:10px;align-items:center}
+.brand{font-weight:800;letter-spacing:.06em}.brand img,.client img{height:26px;display:block}
+.client{border:1px dashed #ffffff80;border-radius:14px;padding:6px 16px;min-height:46px;display:grid;place-content:center;text-align:center;font-size:15px;line-height:1.2}.client small{display:block;font-size:12px;color:var(--mute)}.client.has{border:0;background:#fff}
+nav.pills{border-radius:8px 26px 26px 8px}nav.pills button{border-radius:22px}
+.round{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#1b191a;display:inline-grid;place-items:center;flex:none}
+.round:hover,.tile a:hover{background:#2c2a2b}
+select{appearance:none;background:#1b191a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='white' stroke-width='1.5'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 18px center;border:1px solid var(--line);border-radius:99px;padding:10px 42px 10px 18px;min-height:46px}
+.big{font-size:52px;line-height:1.1;font-weight:300;letter-spacing:-.03em}
+.hero{padding:0;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+.hero .left{padding:28px;display:flex;flex-direction:column;gap:22px;justify-content:space-between}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{background:var(--tile);border-radius:20px;padding:16px 18px}
+.tile b{display:block;font-weight:400;font-size:26px;line-height:1.3}
+.tick{display:inline-block;width:4px;height:13px;border-radius:2px;margin-right:8px;vertical-align:-1px;background:var(--c)}
+.panel{background:var(--pink);border-radius:36px;padding:28px;display:flex;flex-direction:column;gap:18px;min-width:0}
+.tabs{display:flex;gap:20px}.tabs button{border:0;background:none;padding:8px 2px;min-height:44px;border-bottom:2px solid transparent}
+.tabs button[aria-pressed=true]{border-color:#fff}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.col .track{height:220px;border-radius:20px;background:var(--hatch);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.panel .track{--hatch:repeating-linear-gradient(-32deg,#ffffff30 0 2px,transparent 2px 7px)}
+.col .fill{background:var(--c);color:#111;border-radius:20px;padding:12px 16px;font-size:22px;min-height:0}
+.col .out{padding:10px 16px;font-size:22px}
+.col .name{text-align:center;padding-top:10px}
+.watch{padding:18px 28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.watch>div{display:flex;gap:16px;align-items:center;padding:6px 24px;border-left:1px solid var(--line);min-width:0}
+.watch>div:first-child{border:0;padding-left:0}
+.logo{width:52px;height:52px;border-radius:50%;background:var(--c);color:#111;display:grid;place-items:center;font-weight:700;font-size:20px;flex:none}
+.stats{display:flex;gap:18px;flex-wrap:wrap}.stats a{text-decoration:none}.stats a:hover b{text-decoration:underline}
+.stats span{display:block;font-size:13px;color:var(--mute)}.stats b{font-weight:500;font-size:17px}
+.three{display:grid;grid-template-columns:2fr 1.1fr 1.1fr;gap:16px}
+.three .col .track{height:190px}
+.gauge{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:8px}
+.gauge svg{width:calc(100% + 56px);margin:6px -28px 0}
+.ins{background:var(--grey);display:flex;flex-direction:column;justify-content:space-between;gap:26px}
+.ins p{font-size:18px;line-height:1.55;color:#dedbdc}.ins strong{color:#fff;font-weight:600}
+.who{display:flex;gap:10px;background:#121011;border:1px solid var(--line);border-radius:99px;padding:8px;align-self:flex-start}
+.who button{border:0;opacity:.5}.who button[aria-pressed=true]{opacity:1;box-shadow:0 0 0 2px #121011,0 0 0 4px #fff}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
+.ad{background:var(--tile);border:0;border-radius:24px;padding:10px;text-align:left;display:flex;flex-direction:column;gap:12px;min-width:0}
+.ad:hover{background:#2a2829}
+.ad .pic{aspect-ratio:1;border-radius:16px;background:#0b0a0a;display:grid;place-items:center;overflow:hidden}
+.ad img{width:100%;height:100%;object-fit:contain;display:block}
+.ad div:last-child{padding:0 6px 8px;min-width:0;width:100%}.ad h3{font-size:16px;line-height:1.35;margin:4px 0}.ad small{font-size:13px;color:var(--mute);display:block}
+.ad p{font-size:14px;line-height:1.45;color:#cfcccd}
+.ad small.new{color:var(--soft)}.tile:first-child{grid-column:1/-1}
+dialog{border:1px solid var(--line);border-radius:32px;background:var(--card);color:inherit;padding:24px;width:min(860px,calc(100vw - 32px));max-height:calc(100dvh - 32px)}
+dialog::backdrop{background:#000c}
+.dlg{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;margin-top:16px}.dlg img{width:100%;border-radius:18px;background:#0b0a0a}
+.dlg dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:18px 0}.dlg dt{color:var(--mute)}.dlg dd{margin:0}
+.cta{display:inline-block;background:#fff;color:#111;text-decoration:none;border-radius:99px;padding:11px 20px}
+.method{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}.method h3{margin-bottom:6px}.method p{color:var(--mute);font-size:14px}
+#err{padding:40px}
+@media(max-width:1000px){.hero,.three{grid-template-columns:1fr}.gal{grid-template-columns:repeat(3,minmax(0,1fr))}.watch{grid-template-columns:1fr;gap:10px}.watch>div{border:0;padding:6px 0}.gauge svg{max-height:260px}}
+@media(max-width:640px){main{padding:12px;gap:12px}.card,.panel,.hero .left{padding:20px;border-radius:28px}.hero{padding:0!important}.brand,nav.pills{border-radius:26px;width:100%}nav.pills button{flex:1;padding:9px 6px}
+.big{font-size:44px}.cols{gap:8px}.col .track{height:180px}.col .fill,.col .out{font-size:18px;padding:10px 12px}.gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ad{border-radius:20px;padding:7px}.ad p{display:none}.ad h3{font-size:14px}
+.dlg,.method{grid-template-columns:1fr}.pills.f{overflow-x:auto}.pills.f button{padding:9px 13px}.gauge svg{width:calc(100% + 40px);margin:0 -20px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.fill{transition:height .35s}}
+</style>
+</head>
+<body>
+<main id="app" hidden>
+  <header class="row between">
+    <div class="row" style="gap:8px;min-width:0"><div class="brand" id="agency"></div>
+      <nav class="pills" aria-label="Sections"><button data-go="overview" aria-pressed="true">Overview</button><button data-go="creatives" aria-pressed="false">Creatives</button><button data-go="method" aria-pressed="false">Method</button></nav></div>
+    <div class="row"><label class="row"><span class="mute">Week of</span><select id="week"></select></label><div class="client" id="client"></div></div>
+  </header>
+  <section class="card hero" id="overview">
+    <div class="left"><h1>Competitor ads in Greece</h1>
+      <div><p class="mute" id="newLabel"></p><p class="big" id="newN"></p></div><div class="tiles" id="tiles"></div></div>
+    <div class="panel"><div class="row between"><h2 style="color:#fff" id="pTitle"></h2><div class="tabs" id="plat" role="group" aria-label="Platform"></div></div><div id="chart"></div></div>
+  </section>
+  <section class="card watch" id="watch" aria-label="Ads by competitor and platform"></section>
+  <div class="three">
+    <section class="card"><div class="row between" style="margin-bottom:22px"><h2>Google ads by format</h2><select id="fmtWho" aria-label="Competitor"></select></div><div class="cols" id="formats"></div></section>
+    <section class="card gauge" id="gauge"></section>
+    <section class="card ins"><h2 style="color:#fff">What stood out</h2><p id="insight"></p><div class="who" id="who" role="group" aria-label="Competitor"></div></section>
+  </div>
+  <section class="card" id="creatives"><div class="row between"><div><h1>Featured creatives</h1><p class="mute" id="galN"></p></div>
+    <div class="row"><div class="pills f" id="fWho" role="group" aria-label="Filter by competitor"></div><div class="pills f" id="fPlat" role="group" aria-label="Filter by platform"></div></div></div>
+    <div class="gal" id="gal"></div></section>
+  <section class="card method" id="method">
+    <div><h3>What is counted</h3><p>Ads each library lists for Greece in the seven days from the Monday shown. A “~” marks a number the library itself rounds.</p></div>
+    <div><h3>How to read it</h3><p>Counts are numbers of ads, not spend or reach. Each library counts differently, so compare competitors within a platform, not platforms with each other.</p></div>
+    <div><h3>What is left out</h3><p>Reseller and partner pages are excluded on Meta and TikTok. Libraries can lag: Meta by up to 24 hours, TikTok by up to 48. Creatives are a hand-picked selection.</p></div>
+  </section>
+</main>
+<p id="err" hidden></p>
+<dialog id="dlg" aria-labelledby="dT"></dialog>
+<script>
+// Logos: put the file in img/brand/ and set its path here, e.g. 'img/brand/protergia.svg'
+const BRAND={agency:'KINESSO',agencyLogo:'',client:'Protergia',clientLogo:''};
+const FILES=['counts','formats','creatives','insights'],PL=['Meta','Google','TikTok'];
+const CO={'ΔΕΗ':{c:'#fff',l:'Δ'},'Enerwave':{c:'#ff9fce',l:'E'},'ΗΡΩΝ':{c:'#b8a5ff',l:'Η'}},WHO=Object.keys(CO);
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const link=u=>/^https:\/\//.test(u)?esc(u):'#',day=s=>new Date(s+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}),short=s=>new Date(s+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+const S={plat:'Google',fmt:'ΔΕΗ',ins:'ΔΕΗ',who:'All',fp:'All'};let D={};
+// RFC 4180 CSV reader: quoted fields may hold commas, quotes and line breaks
+function csv(t){const R=[];let r=[],f='',q=false;t=t.replace(/^\uFEFF/,'');for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){r.push(f);f=''}else if(c=='\n'){r.push(f);R.push(r);r=[];f=''}else if(c!='\r')f+=c}if(f||r.length){r.push(f);R.push(r)}const h=R.shift();return R.filter(x=>x.length==h.length).map(x=>Object.fromEntries(h.map((k,i)=>[k,x[i]])))}
+const wk=n=>D[n].filter(r=>r.week==S.week);
+const btns=(el,o,cur,fn)=>{el.innerHTML=o.map(x=>`<button aria-pressed="${x==cur}">${esc(x)}</button>`).join('');[...el.children].forEach((b,i)=>b.onclick=()=>{fn(o[i]);render();el.children[i].focus()})};
+const col=(name,label,share,c)=>{const h=share*100,out=h<24;return `<div class="col"><div class="track">${out?`<div class="out">${esc(label)}</div>`:''}<div class="fill" style="--c:${c};height:${h?Math.max(h,3):0}%;${out?'padding:0;border-radius:8px':''}">${out?'':esc(label)}</div></div><div class="name">${esc(name)}</div></div>`};
+function trend(){const W=760,H=270,L=44,R=130,T=16,B=32,ws=D.weeks.filter(w=>w<=S.week).slice(-12),rows=D.counts.filter(r=>r.platform==S.plat&&ws.includes(r.week)),mx=Math.max(1,...rows.map(r=>+r.ads))*1.08;
+ const x=w=>L+(W-L-R)*ws.indexOf(w)/(ws.length-1),y=v=>H-B-(H-T-B)*v/mx;
+ const ends=WHO.map(w=>{const p=rows.filter(r=>r.competitor==w).sort((a,b)=>a.week<b.week?-1:1);return{w,p,last:p.at(-1)}}).filter(e=>e.last).map(e=>({...e,ly:y(+e.last.ads)})).sort((a,b)=>b.ly-a.ly);
+ ends.forEach((e,i)=>{if(i)e.ly=Math.min(e.ly,ends[i-1].ly-20)});const step=Math.ceil(ws.length/6);
+ return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Weekly ${S.plat} ads by competitor" font-size="14" fill="#fff"><path d="M${L} ${H-B}H${W-R}" stroke="#fff"/>`+ws.map((w,i)=>`<path d="M${x(w)} ${T}V${H-B}" stroke="#ffffff40"/>`+((ws.length-1-i)%step?'':`<text x="${x(w)}" y="${H-8}" text-anchor="middle">${short(w)}</text>`)).join('')+[.5,1].map(f=>`<text x="0" y="${y(mx/1.08*f)+5}">${Math.round(mx/1.08*f)}</text>`).join('')+ends.map(e=>`<polyline fill="none" stroke="${CO[e.w].c}" stroke-width="3" stroke-linejoin="round" points="${e.p.map(r=>x(r.week)+','+y(+r.ads)).join(' ')}"/>`+e.p.map(r=>`<circle cx="${x(r.week)}" cy="${y(+r.ads)}" r="5" fill="${CO[e.w].c}"><title>${e.w}, ${short(r.week)}: ${esc(r.label)}</title></circle>`).join('')+`<text x="${W-R+12}" y="${e.ly+5}">${e.w} ${esc(e.last.label)}</text>`).join('')+'</svg>'}
+function gauge(rows){const tot=rows.reduce((a,r)=>a+ +r.ads,0),top=[...rows].sort((a,b)=>b.ads-a.ads)[0];if(!tot){$('gauge').innerHTML=`<h2>Share of ${S.plat} ads</h2><p class="mute">No ads found this week.</p>`;return}
+ const s=top.ads/tot,P=f=>{const a=Math.PI*(1-f);return[180+140*Math.cos(a),170-140*Math.sin(a)]},[ex,ey]=P(Math.min(s,.9999)),A=(e)=>`M40 170A140 140 0 0 1 ${e}`;
+ $('gauge').innerHTML=`<h2>Largest share of ${S.plat} ads</h2><p class="big">${Math.round(s*100)}%</p><p class="mute"><i class="tick" style="--c:${CO[top.competitor].c}"></i>${esc(top.competitor)}, of the three competitors’ ads</p>
+ <svg viewBox="0 0 360 196" aria-hidden="true"><defs><pattern id="h" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(58)"><path d="M0 0V7" stroke="#ffffff38" stroke-width="3"/></pattern></defs><path d="${A('320 170')}" fill="none" stroke="url(#h)" stroke-width="44"/><path d="${A(ex+' '+ey)}" fill="none" stroke="${CO[top.competitor].c}" stroke-width="44" stroke-linecap="butt"/><circle cx="${ex}" cy="${ey}" r="22" fill="${CO[top.competitor].c}"/><circle cx="${ex}" cy="${ey}" r="10" fill="#121011"/></svg>`}
+function render(){
+ const C=wk('counts'),cr=wk('creatives'),isNew=r=>r.started>=S.week,nw=cr.filter(isNew),many=D.weeks.filter(w=>w<=S.week).length>1;
+ $('newLabel').textContent=`Featured campaigns new since ${short(S.week)}`;$('newN').innerHTML=`${nw.length} <span class="mute" style="font-size:.55em">of ${cr.length}</span>`;
+ $('tiles').innerHTML=WHO.map(w=>`<div class="tile"><span class="mute"><i class="tick" style="--c:${CO[w].c}"></i>${w}</span><b>${nw.filter(r=>r.competitor==w).length} new</b></div>`).join('');
+ btns($('plat'),PL,S.plat,v=>S.plat=v);const pr=WHO.map(w=>C.find(r=>r.competitor==w&&r.platform==S.plat)).filter(Boolean),mx=Math.max(1,...pr.map(r=>+r.ads));
+ $('pTitle').textContent=`Ads shown on ${S.plat}`+(many?', by week':' in the week');$('chart').innerHTML=many?trend():`<div class="cols">${pr.map(r=>col(r.competitor,r.label,r.ads/mx,CO[r.competitor].c)).join('')}</div>`;
+ $('watch').innerHTML=WHO.map(w=>`<div><span class="logo" style="--c:${CO[w].c}">${CO[w].l}</span><div style="min-width:0"><p>${w}</p><div class="stats">${PL.map(p=>{const r=C.find(r=>r.competitor==w&&r.platform==p);return r?`<a href="${link(r.url)}" target="_blank" rel="noopener" aria-label="${w} on ${p}: ${esc(r.label)} ads, open library"><span>${p}</span><b>${esc(r.label)}</b></a>`:''}).join('')}</div></div></div>`).join('');
+ const F=wk('formats').filter(r=>r.competitor==S.fmt),ft=F.reduce((a,r)=>a+ +r.ads,0)||1;$('fmtWho').innerHTML=WHO.map(w=>`<option ${w==S.fmt?'selected':''}>${w}</option>`).join('');
+ $('formats').innerHTML=F.map(r=>col(`${r.format} (${r.label})`,Math.round(r.ads/ft*100)+'%',r.ads/ft,CO[S.fmt].c)).join('')||'<p class="mute">No format data this week.</p>';
+ gauge(pr);
+ $('insight').innerHTML=esc((wk('insights').find(r=>r.competitor==S.ins)||{insight:'No note for this week.'}).insight).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
+ $('who').innerHTML=WHO.map(w=>`<button class="logo" style="--c:${CO[w].c}" aria-label="${w}" aria-pressed="${w==S.ins}">${CO[w].l}</button>`).join('');[...$('who').children].forEach((b,i)=>b.onclick=()=>{S.ins=WHO[i];render();$('who').children[i].focus()});
+ btns($('fWho'),['All',...WHO],S.who,v=>S.who=v);btns($('fPlat'),['All',...PL],S.fp,v=>S.fp=v);
+ const G=cr.filter(r=>(S.who=='All'||r.competitor==S.who)&&(S.fp=='All'||r.platform==S.fp)).sort((a,b)=>a.started<b.started?1:-1);$('galN').textContent=`${G.length} shown, newest first`;
+ $('gal').innerHTML=G.map(r=>`<button class="ad"><div class="pic">${r.image?`<img src="${esc(r.image)}" alt="${esc(r.competitor+' ad: '+r.campaign)}">`:'<small>No image</small>'}</div><div><small><i class="tick" style="--c:${CO[r.competitor]?.c}"></i>${esc(r.competitor)}, ${esc(r.platform)}</small><h3>${esc(r.campaign)}</h3><p>${esc(r.offer)}</p><small class="${isNew(r)?'new':''}">${isNew(r)?'New, ':''}started ${day(r.started)}</small></div></button>`).join('')||'<p class="mute">No featured creatives for this selection.</p>';
+ [...$('gal').querySelectorAll('.ad')].forEach((b,i)=>b.onclick=()=>open_(G[i]));
+}
+function open_(r){const d=$('dlg'),im=r.post_image||r.image;d.innerHTML=`<div class="row between" style="flex-wrap:nowrap"><h1 id="dT">${esc(r.campaign)}</h1><button class="round" aria-label="Close"><svg width="14" height="14" stroke="#fff" stroke-width="1.6"><path d="M1 1l12 12M13 1 1 13"/></svg></button></div><div class="dlg">${im?`<img src="${esc(im)}" alt="Full ad: ${esc(r.campaign)}">`:'<p class="mute">No image</p>'}<div><p>${esc(r.offer)}</p><dl><dt>Competitor</dt><dd>${esc(r.competitor)}</dd><dt>Platform</dt><dd>${esc(r.platform)}</dd><dt>Theme</dt><dd>${esc(r.theme)}</dd><dt>Started</dt><dd>${day(r.started)}</dd></dl><a class="cta" href="${link(r.url)}" target="_blank" rel="noopener">Open in ad library</a></div></div>`;d.querySelector('button').onclick=()=>d.close();d.onclick=e=>{if(e.target==d)d.close()};d.showModal()}
+$('agency').innerHTML=BRAND.agencyLogo?`<img src="${esc(BRAND.agencyLogo)}" alt="${BRAND.agency}">`:BRAND.agency;
+$('client').className='client'+(BRAND.clientLogo?' has':'');$('client').innerHTML=BRAND.clientLogo?`<img src="${esc(BRAND.clientLogo)}" alt="${BRAND.client}">`:`${BRAND.client}<small>logo placeholder</small>`;
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-go]').forEach(x=>x.setAttribute('aria-pressed',x==b));$(b.dataset.go).scrollIntoView()});
+$('week').onchange=e=>{S.week=e.target.value;render()};$('fmtWho').onchange=e=>{S.fmt=e.target.value;render()};
+(async()=>{try{for(const n of FILES)D[n]=csv(await fetch(`data/${n}.csv`,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(n+'.csv '+r.status);return r.text()}));
+ D.weeks=[...new Set(D.counts.map(r=>r.week))].sort();S.week=D.weeks.at(-1);$('week').innerHTML=[...D.weeks].reverse().map(w=>`<option value="${w}">${day(w)}</option>`).join('');render();$('app').hidden=false}
+ catch(e){$('err').hidden=false;$('err').textContent='The dashboard data could not be loaded: '+e.message}})();
+</script>
+</body>
+</html>
